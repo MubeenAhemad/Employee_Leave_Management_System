@@ -1,0 +1,25 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Django
+*.sqlite3
+db.sqlite3
+media/
+staticfiles/
+/static/CACHE/
+
+# Env vars
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

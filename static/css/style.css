@@ -1,0 +1,73 @@
+:root {
+    --brand-primary: #2f5d62;
+    --brand-accent: #e8a33d;
+    --brand-bg: #f6f7f9;
+}
+
+body {
+    background-color: var(--brand-bg);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.navbar {
+    background-color: var(--brand-primary);
+}
+
+.navbar-brand {
+    font-weight: 600;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card {
+    border-radius: 14px;
+    color: #fff;
+    padding: 1.25rem 1.5rem;
+}
+
+.stat-card h2 {
+    font-size: 2.1rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.stat-card span {
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    font-size: .8rem;
+    opacity: .9;
+}
+
+.bg-total { background: linear-gradient(135deg, #2f5d62, #1f4145); }
+.bg-pending { background: linear-gradient(135deg, #e8a33d, #c97f1e); }
+.bg-approved { background: linear-gradient(135deg, #3f9142, #276b2a); }
+.bg-rejected { background: linear-gradient(135deg, #c94f4f, #9c3232); }
+
+.badge-status-PENDING { background-color: #e8a33d; }
+.badge-status-APPROVED { background-color: #3f9142; }
+.badge-status-REJECTED { background-color: #c94f4f; }
+
+.table thead {
+    background-color: var(--brand-primary);
+    color: #fff;
+}
+
+.btn-brand {
+    background-color: var(--brand-primary);
+    color: #fff;
+    border: none;
+}
+
+.btn-brand:hover {
+    background-color: #244548;
+    color: #fff;
+}
+
+.auth-card {
+    max-width: 420px;
+    margin: 4rem auto;
+}

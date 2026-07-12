@@ -1,0 +1,112 @@
+{
+  "info": {
+    "name": "Employee Leave Management System API",
+    "description": "REST APIs for Employee and Leave management (Module 6).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "employee_id", "value": "1" },
+    { "key": "leave_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Get All Employees",
+          "request": { "method": "GET", "url": "{{base_url}}/api/employees/" }
+        },
+        {
+          "name": "Get Employee By ID",
+          "request": { "method": "GET", "url": "{{base_url}}/api/employees/{{employee_id}}/" }
+        },
+        {
+          "name": "Search Employees",
+          "request": { "method": "GET", "url": "{{base_url}}/api/employees/?search=Aarav" }
+        },
+        {
+          "name": "Filter Employees By Department",
+          "request": { "method": "GET", "url": "{{base_url}}/api/employees/?department=ENG" }
+        },
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employee_code\": \"EMP101\",\n  \"name\": \"Postman Test\",\n  \"email\": \"postman@example.com\",\n  \"department\": \"ENG\",\n  \"mobile_number\": \"9876500000\",\n  \"date_of_joining\": \"2024-01-01\"\n}"
+            },
+            "url": "{{base_url}}/api/employees/"
+          }
+        },
+        {
+          "name": "Update Employee (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employee_code\": \"EMP101\",\n  \"name\": \"Postman Test Updated\",\n  \"email\": \"postman@example.com\",\n  \"department\": \"ENG\",\n  \"mobile_number\": \"9876500000\",\n  \"date_of_joining\": \"2024-01-01\"\n}"
+            },
+            "url": "{{base_url}}/api/employees/{{employee_id}}/"
+          }
+        },
+        {
+          "name": "Delete Employee",
+          "request": { "method": "DELETE", "url": "{{base_url}}/api/employees/{{employee_id}}/" }
+        }
+      ]
+    },
+    {
+      "name": "Leaves",
+      "item": [
+        {
+          "name": "Get All Leaves",
+          "request": { "method": "GET", "url": "{{base_url}}/api/leaves/" }
+        },
+        {
+          "name": "Get Leave By ID",
+          "request": { "method": "GET", "url": "{{base_url}}/api/leaves/{{leave_id}}/" }
+        },
+        {
+          "name": "Filter Leaves By Status",
+          "request": { "method": "GET", "url": "{{base_url}}/api/leaves/?status=PENDING" }
+        },
+        {
+          "name": "Filter Leaves By Type",
+          "request": { "method": "GET", "url": "{{base_url}}/api/leaves/?leave_type=SICK" }
+        },
+        {
+          "name": "Apply Leave (Create)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employee\": 1,\n  \"leave_type\": \"CASUAL\",\n  \"from_date\": \"2025-08-01\",\n  \"to_date\": \"2025-08-03\",\n  \"reason\": \"Family function\",\n  \"status\": \"PENDING\"\n}"
+            },
+            "url": "{{base_url}}/api/leaves/"
+          }
+        },
+        {
+          "name": "Update Leave Status (PUT - Approve)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employee\": 1,\n  \"leave_type\": \"CASUAL\",\n  \"from_date\": \"2025-08-01\",\n  \"to_date\": \"2025-08-03\",\n  \"reason\": \"Family function\",\n  \"status\": \"APPROVED\"\n}"
+            },
+            "url": "{{base_url}}/api/leaves/{{leave_id}}/"
+          }
+        },
+        {
+          "name": "Delete Leave",
+          "request": { "method": "DELETE", "url": "{{base_url}}/api/leaves/{{leave_id}}/" }
+        }
+      ]
+    }
+  ]
+}

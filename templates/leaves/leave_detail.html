@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Leave Detail{% endblock %}
+{% block content %}
+<h2 class="mb-3">Leave Application Detail</h2>
+<div class="card p-4" style="max-width: 640px;">
+    <p><strong>Employee:</strong> {{ leave.employee.name }} ({{ leave.employee.employee_code }})</p>
+    <p><strong>Type:</strong> {{ leave.get_leave_type_display }}</p>
+    <p><strong>From:</strong> {{ leave.from_date }} &nbsp; <strong>To:</strong> {{ leave.to_date }} &nbsp; <strong>Days:</strong> {{ leave.number_of_days }}</p>
+    <p><strong>Reason:</strong> {{ leave.reason }}</p>
+    <p><strong>Status:</strong> <span class="badge badge-status-{{ leave.status }}">{{ leave.get_status_display }}</span></p>
+    <a href="{% url 'leave_update' leave.pk %}" class="btn btn-outline-primary">Edit</a>
+    <a href="{% url 'leave_list' %}" class="btn btn-outline-secondary">Back</a>
+</div>
+{% endblock %}
