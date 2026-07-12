@@ -202,16 +202,3 @@ Import `postman_collection.json` into Postman for ready-made requests.
 
 Use whatever username/password you set with `createsuperuser`. There is no hardcoded demo
 account shipped in the repo for security reasons.
-
----
-
-## Notes for the Viva
-
-- Employee ↔ Leave is a classic one-to-many relationship via `ForeignKey(Employee, related_name='leaves')`.
-- `Leave.number_of_days` is a computed `@property`, not stored, to avoid data duplication.
-- The web UI (Django templates/views/forms) and the REST API (DRF serializers/generic views)
-  are kept in separate, parallel code paths that both sit on top of the same models — so business
-  rules like date validation are implemented at the model level first and mirrored in the form/serializer
-  for good user-facing error messages.
-- Pagination is implemented both for the web UI (Django `Paginator`, 10 per page) and the API
-  (DRF `PageNumberPagination`, 10 per page).
